@@ -1,3 +1,6 @@
+from datetime import timedelta
+ 
 from django.contrib import admin
-
-# Register your models here.
+from django.utils import timezone
+ 
+from .models import Appointment

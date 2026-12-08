@@ -18,19 +18,21 @@ def validate_past_date(value):
     if value >= timezone.localdate():
         raise ValidationError(" La date doit ^tre antérieure à la date de jour")
 
+
 ################################################""""""
 class User(AbstractUser):
     pass
 class Speciality(models.Model):
     name=models.CharField()
     class Meta:
-        verbose_name="Specialité",
-        verbose_name_plural="Spécilaités",
-        ordering= ['name'] 
+        verbose_name= "Specialité"
+        verbose_name_plural= "Spécilaités"
+        ordering= ['name']
     
+  
     def __str__(self):
         return self.name
-
+        
 class Doctor(User):
     licence_number=models.CharField(max_length=6, unique=True 
      
@@ -39,12 +41,12 @@ class Doctor(User):
                                         related_name='doctors', 
                                         blank=True)
     class Meta:
-            verbose_name="Médecin",
-            verbose_name_plural="Médecins",
+            verbose_name="Médecin"
+            verbose_name_plural="Médecins"
             ordering= ['licence_number'] 
         
     def __str__(self):
-            return f"Dr {self.first_name} {self.last_name}" 
+               return f"Dr {self.first_name} {self.last_name}" 
 # Create your models here.
 
 class Patient(User):
@@ -59,15 +61,18 @@ class Patient(User):
     #birth_date=models.DateField(validators=[validate_past_date])
     
     #method2
-    birth_date=models.CharField()
+    birth_date=models.DateField()
     def clean(self):
-        super.clean()
-        if self.birth_date and self.birth_date >= timezone.localdate():
-            raise ValidationError("La date doit être anérieure à la date de jour")
-    class Meta:
-        verbose_name="Patient",
-        verbose_name_plural="Patients",
-            
+        super().clean()
+        if self.birth_date >= timezone.localdate():
+            raise ValidationError("La date de naissance doit être antérieure à la date d'aujourd'hui.")
+ 
+    class Meta:        
+        verbose_name="Patient"
+        verbose_name_plural="Patients"
+        ordering= ['national_id'] 
+
+
         
     def __str__(self):
             return f"Mr/Mme {self.first_name} {self.last_name}" 
