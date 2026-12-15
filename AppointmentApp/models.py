@@ -16,6 +16,7 @@ class Status(models.TextChoices):
     CANCELLED= 'CANCELLED', 'annulé'
 class Appointment(models.Model):
     reason=models.TextField()
+    appointment_date=models.DateTimeField(default=timezone.localdate)
     prescription=models.FileField(blank=True,
         upload_to='prescriptions/',
         validators=[FileExtensionValidator(allowed_extensions=['pdf'])],

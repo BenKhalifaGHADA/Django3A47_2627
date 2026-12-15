@@ -1,0 +1,21 @@
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Document</title>
+</head>
+<body>
+    <h1>Liste des doctors</h1>
+    <img src="{% static 'img/logo.png'%}">
+    {% for doctor in doctors %}
+     {{doctor.licence_number}}
+     {% for speciality in doctor.specialities.all %}
+          {{speciality.name}}
+     {% empty %}
+     Aucune spécialité    
+     {% endfor%}
+     {%empty%}
+     Aucun doctor
+    {%endfor%}
+</body>
+</html>

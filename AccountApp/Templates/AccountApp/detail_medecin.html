@@ -1,0 +1,26 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    Dr {{doctor}}
+     {{doctor.licence_number}}
+     {% for speciality in doctor.specialities.all %}
+          {{speciality.name}}
+     {% empty %}
+     Aucune spécialité    
+     {% endfor%}
+     <h2>Liste des RDV p</h2>
+     {%for app in appointments %}
+       {{app.reason}}
+       {{app.appointment_date|date}}
+     {% empty %}
+     pas de rdv
+     {%endfor%}
+     <a href="{% url "listmedecin" %}">Retour à la lise des doctors</a>
+</body>
+</html>
