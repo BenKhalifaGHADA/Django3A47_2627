@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Détail du rendez-vous</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+<body class="bg-light">
+<div class="container my-4">
+    <div class="card shadow-sm" style="max-width: 640px;">
+        <div class="card-header bg-primary text-white">
+            Rendez-vous du {{ rdv.appointment_date|date:"d/m/Y à H:i" }}
+        </div>
+        <div class="card-body">
+            <p><strong>Patient :</strong> {{ rdv.patient }}</p>
+            <p><strong>Médecin :</strong> {{ rdv.doctor }}</p>
+            <p><strong>Durée :</strong> {{ rdv.duration_minutes }} minutes</p>
+            <p><strong>Statut :</strong> {{ rdv.get_status_display }}</p>
+            <p><strong>Motif :</strong> {{ rdv.reason }}</p>
+            <p><strong>Ordonnance :</strong>
+                {% if rdv.prescription %}
+                    <a href="{{ rdv.prescription.url }}" target="_blank">Télécharger l'ordonnance (PDF)</a>
+                {% else %}
+                    Aucune ordonnance
+                {% endif %}
+            </p>
+        </div>
+        <div class="card-footer bg-white">
+            <a href="{% url 'mes_rdv' rdv.patient.id %}">← Retour à mes rendez-vous</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

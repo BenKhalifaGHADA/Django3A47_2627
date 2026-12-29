@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Rendez-vous</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+<body class="bg-light">
+<div class="container my-4">
+    <div class="card shadow-sm" style="max-width: 640px;">
+        <div class="card-header bg-primary text-white">
+            {% if object %}
+                Modifier le rendez-vous de {{ object.patient }}
+            {% else %}
+                Prendre un rendez-vous
+            {% endif %}
+        </div>
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+                {% if object %}
+                    <a href="{% url 'mes_rdv' object.patient.id %}" class="btn btn-link">Retour</a>
+                {% else %}
+                    <a href="{% url 'mes_rdv' view.kwargs.patient_id %}" class="btn btn-link">Retour</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

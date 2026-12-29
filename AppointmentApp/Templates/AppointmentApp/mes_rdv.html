@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>Mes rendez-vous</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+</head>
+<body class="bg-light">
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>Rendez-vous de {{ patient }}</h1>
+        <a href="{% url 'prendre_rdv' patient.id %}" class="btn btn-success">+ Prendre un rendez-vous</a>
+    </div>
+
+    <table class="table table-striped table-hover bg-white shadow-sm align-middle">
+        <thead class="table-primary">
+            <tr><th>Date</th><th>Médecin</th><th>Durée</th><th>Statut</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+        {% for rdv in appointments %}
+            <tr>
+                <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+                <td>{{ rdv.doctor }}</td>
+                <td>{{ rdv.duration_minutes }} min</td>
+                <td>{{ rdv.get_status_display }}</td>
+                <td>
+                    <a href="{{ rdv.get_absolute_url }}" class="btn btn-sm btn-outline-primary">Détails</a>
+                                        {% if rdv.status == 'PENDING' %}
+                        <a href="{% url 'update_rdv' rdv.id %}" class="btn btn-sm btn-outline-secondary">Modifier</a>
+                    {% endif %}
+                                        <form method="post" action="{% url 'annuler_rdv' patient.id rdv.id %}" class="d-inline">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm btn-warning"
+                                {% if rdv.status == 'CANCELLED' %}disabled{% endif %}>Annuler</button>
+                    </form>
+                                        <a href="{% url 'delete_rdv' rdv.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+
+
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Aucun rendez-vous.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'list_patient' %}">← Retour à la liste des patients</a>
+</div>
+</body>
+</html>

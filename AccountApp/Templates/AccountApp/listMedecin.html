@@ -1,21 +1,40 @@
-{% load static%}
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
-    <title>Document</title>
+    <meta charset="utf-8">
+    <title>Médecins</title>
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
 </head>
-<body>
-    <h1>Liste des doctors</h1>
-    <img src="{% static 'img/logo.png'%}">
-    {% for doctor in doctors %}
-     {{doctor.licence_number}}
-     {% for speciality in doctor.specialities.all %}
-          {{speciality.name}}
-     {% empty %}
-     Aucune spécialité    
-     {% endfor%}
-     {%empty%}
-     Aucun doctor
-    {%endfor%}
+<body class="bg-light">
+<div class="container my-4">
+    <h1 class="mb-4">
+        <img src="{% static 'img/logo.png' %}" alt="Logo" width="40" height="40">
+        Liste des médecins
+    </h1>
+    <div class="row">
+        {% for doctor in doctors %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ doctor }}</h5>
+                    <p class="card-text text-muted">N° d'inscription : {{ doctor.license_number }}</p>
+                    {% for specialty in doctor.specialties.all %}
+                        <span class="badge bg-info text-dark">{{ specialty.name }}</span>
+                    {% empty %}
+                        <span class="text-muted">Aucune spécialité</span>
+                    {% endfor %}
+                   <div class="card-footer bg-white">
+                    <a href="{% url 'DetailMedecin' doctor.id %}" class="btn btn-sm btn-outline-primary">Voir la fiche</a>
+                </div>
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Aucun médecin enregistré.</p>
+        {% endfor %}
+    </div>
+</div>
 </body>
 </html>

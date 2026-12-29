@@ -2,6 +2,7 @@ from django.db import models
 from django.core.validators import FileExtensionValidator
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+from django.urls import reverse
 # Create your models here.
 # ■	reason doit être de type TextField.
 # ■	prescription doit être de type FileField 
@@ -33,6 +34,10 @@ class Appointment(models.Model):
     doctor=models.ForeignKey('AccountApp.Doctor',
                               on_delete=models.CASCADE,
                                related_name='appointment')
+    def get_absolute_url(self):
+        return reverse('detail_rdv_generique', args=[self.pk])
+
+
     class Meta:
         verbose_name="Rendez-vous",
         verbose_name_plural="Rendez-vous"

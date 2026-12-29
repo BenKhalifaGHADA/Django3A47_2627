@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import  HttpResponse,Http404
-from .models import Doctor
+from .models import Doctor,Patient
+from django.views.generic import ListView
 def Hello(request,classe):
     return HttpResponse(f"Hello {classe}")
 
@@ -18,6 +19,15 @@ def DetailMedecin(request, doctor_id):
         raise Http404("Ce médecin n'existe pas.")
     context = {
         'doctor': doctor,
-        'appointments': doctor.appointments.all(),
+        'appointments': doctor.appointment.all(),
     }
     return render(request, 'AccountApp/detail_medecin.html', context)
+
+def ListPatient(request):
+    patients = Patient.objects.all()
+    return render(request, 'AccountApp/list_patient.html', {'patients': patients})
+
+class ListMedecinView(ListView):
+    model = Doctor
+    template_name = 'AccountApp/listMedecin.html'
+    context_object_name = 'doctors'

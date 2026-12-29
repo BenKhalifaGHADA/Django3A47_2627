@@ -3,6 +3,7 @@ from django.contrib.auth.models import AbstractUser
 from django.core.validators import MinLengthValidator,RegexValidator
 from django.utils import timezone
 from django.core.exceptions import ValidationError
+
 #Validateurs réutilisables
 phone_validator=RegexValidator(
     regex=r'^\d{8}$',
