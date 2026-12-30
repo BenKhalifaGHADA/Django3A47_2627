@@ -7,13 +7,14 @@
     <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
 </head>
 <body class="bg-light">
+     {% include 'barre_utilisateur.html' %}
 <div class="container my-4">
     <h1 class="mb-4">
         <img src="{% static 'img/logo.png' %}" alt="Logo" width="40" height="40">
         Liste des médecins
     </h1>
     <div class="row">
-        {% for doctor in doctors %}
+        {% for doctor in doctors %} 
         <div class="col-md-4 mb-3">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
